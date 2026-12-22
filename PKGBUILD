@@ -3,7 +3,7 @@
 
 pkgname=alvr
 pkgver=20.14.1
-pkgrel=4
+pkgrel=5
 pkgdesc="Experimental Linux version of ALVR. Stream VR games from your PC to your headset via Wi-Fi."
 arch=('x86_64')
 url="https://github.com/alvr-org/ALVR"
@@ -14,9 +14,15 @@ provides=("${pkgname}")
 conflicts=("${pkgname}")
 source=("${pkgname}"::"git+https://github.com/alvr-org/ALVR.git#tag=v$pkgver"
 		"git+https://github.com/ValveSoftware/openvr.git"
+		"ashpd-0.8.2.patch"
+		"openssl-4.patch"
+		"pipewire-0.9.patch"
 )
 md5sums=('d5b0186e8f872520d1820e8452635568'
-         'SKIP')
+         'SKIP'
+         '136c8036918cfd55fbb7f9f8d1557833'
+         '8bbca7f7948b000b9ebf8a6552798f8d'
+         'baf09c677ee6f4658da9668421e1813c')
 options=('!lto')
 
 export CARGO_PROFILE_RELEASE_LTO=true
@@ -32,6 +38,13 @@ prepare() {
 	git -c protocol.file.allow=always submodule update
 
 	sed -i 's:../../../lib64/libalvr_vulkan_layer.so:libalvr_vulkan_layer.so:' alvr/vulkan_layer/layer/alvr_x86_64.json
+
+	# ashpd 0.8.1 fails to build with newer rustc; use 0.8.2
+	patch -Np1 -i "$srcdir/ashpd-0.8.2.patch"
+	# openssl-sys 0.9.106 does not support OpenSSL 4
+	patch -Np1 -i "$srcdir/openssl-4.patch"
+	# libspa-sys 0.8 generates broken bindings for PipeWire 1.6; backport pipewire 0.9
+	patch -Np1 -i "$srcdir/pipewire-0.9.patch"
 
 	cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }

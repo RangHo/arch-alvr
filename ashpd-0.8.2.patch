@@ -1,0 +1,17 @@
+ashpd 0.8.1 fails to build with newer rustc (never type fallback).
+Use 0.8.2 (upstream commit 9ce303853206951dd0e03ce250120ab4f842aee4), which fixes it.
+
+--- a/Cargo.lock	2026-12-22 21:39:55.008373141 +0900
++++ b/Cargo.lock	2026-12-22 21:39:55.009063113 +0900
+@@ -733,9 +733,9 @@
+ 
+ [[package]]
+ name = "ashpd"
+-version = "0.8.1"
++version = "0.8.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dd884d7c72877a94102c3715f3b1cd09ff4fac28221add3e57cfbe25c236d093"
++checksum = "c3af990a617932d416e83cf79e7335dd5247dcb0825995ca3274c17dab5b749d"
+ dependencies = [
+  "async-fs",
+  "async-net",

@@ -1,7 +1,7 @@
 pkgbase = alvr
 	pkgdesc = Experimental Linux version of ALVR. Stream VR games from your PC to your headset via Wi-Fi.
 	pkgver = 20.14.1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/alvr-org/ALVR
 	arch = x86_64
 	license = MIT
@@ -32,7 +32,13 @@ pkgbase = alvr
 	options = !lto
 	source = alvr::git+https://github.com/alvr-org/ALVR.git#tag=v20.14.1
 	source = git+https://github.com/ValveSoftware/openvr.git
+	source = ashpd-0.8.2.patch
+	source = openssl-4.patch
+	source = pipewire-0.9.patch
 	md5sums = d5b0186e8f872520d1820e8452635568
 	md5sums = SKIP
+	md5sums = 136c8036918cfd55fbb7f9f8d1557833
+	md5sums = 8bbca7f7948b000b9ebf8a6552798f8d
+	md5sums = baf09c677ee6f4658da9668421e1813c
 
 pkgname = alvr

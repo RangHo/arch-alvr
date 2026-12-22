@@ -9,7 +9,7 @@ arch=('x86_64')
 url="https://github.com/alvr-org/ALVR"
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'libx11' 'bzip2' 'vulkan-icd-loader' 'libunwind' 'libdrm' 'x264' 'libva.so' 'libva-drm.so' 'bash' 'hicolor-icon-theme' 'libpipewire' 'alsa-lib')
-makedepends=('git' 'cargo' 'clang' 'imagemagick' 'vulkan-headers' 'libxrandr' 'nasm' 'unzip')
+makedepends=('git' 'cargo' 'clang' 'imagemagick' 'vulkan-headers' 'libxrandr' 'nasm' 'unzip' 'patchelf')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
 source=("${pkgname}"::"git+https://github.com/alvr-org/ALVR.git#tag=v$pkgver"
@@ -89,6 +89,8 @@ package() {
 
 	# OpenVR Driver
 	install -Dm644 target/release/libalvr_server_openvr.so "$pkgdir/usr/lib/steamvr/alvr/bin/linux64/driver_alvr_server.so"
+	# drop the build-tree RUNPATH to the (statically linked) ffmpeg build dir
+	patchelf --remove-rpath "$pkgdir/usr/lib/steamvr/alvr/bin/linux64/driver_alvr_server.so"
 	install -Dm644 alvr/xtask/resources/driver.vrdrivermanifest -t "$pkgdir/usr/lib/steamvr/alvr/"
 
 	# Vulkan Layer

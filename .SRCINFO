@@ -13,6 +13,7 @@ pkgbase = alvr
 	makedepends = libxrandr
 	makedepends = nasm
 	makedepends = unzip
+	makedepends = patchelf
 	depends = glibc
 	depends = gcc-libs
 	depends = libx11

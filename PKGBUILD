@@ -81,7 +81,11 @@ package() {
 
 	# vrcompositor wrapper
 	install -Dm755 target/release/alvr_vrcompositor_wrapper "$pkgdir/usr/lib/alvr/vrcompositor-wrapper"
-	install -Dm644 target/release/alvr_drm_lease_shim.so "$pkgdir/usr/lib/alvr/alvr_drm_lease_shim.so"
+	# the shim's build.rs writes to $OUT_DIR/../../.., which is target/release/build
+	# with newer cargo's build-dir layout
+	local shim=target/release/alvr_drm_lease_shim.so
+	[[ -f $shim ]] || shim=target/release/build/alvr_drm_lease_shim.so
+	install -Dm644 "$shim" "$pkgdir/usr/lib/alvr/alvr_drm_lease_shim.so"
 
 	# OpenVR Driver
 	install -Dm644 target/release/libalvr_server_openvr.so "$pkgdir/usr/lib/steamvr/alvr/bin/linux64/driver_alvr_server.so"
